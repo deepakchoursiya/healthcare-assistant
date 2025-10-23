@@ -1,0 +1,31 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: healthcare-assistant
+
+# External API Configuration
+external:
+  api:
+    symptom-checker:
+      url: ${SYMPTOM_API_URL:https://pstestopenaidply-mqean74q5mmmw.openai.azure.com/openai/deployments/gpt-35-turbo/chat/completions?api-version=2024-02-15-preview}
+      key: ${SYMPTOM_API_KEY:e93765eaaef44e91924b7788b6d5f337}
+    appointment:
+      url: ${APPOINTMENT_API_URL:http://localhost:8080/api/mock/appointments}
+      key: ${APPOINTMENT_API_KEY:mock-key}
+
+logging:
+  level:
+    com.healthcare: DEBUG
+    org.springframework.web: DEBUG
+    org.springframework.web.client: DEBUG
+    root: INFO
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
